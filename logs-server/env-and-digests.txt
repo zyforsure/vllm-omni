@@ -1,0 +1,142 @@
+Evidence captured live on 2026-12-18 from container vidu-a800-zy on gpu14,
+in support of recipes/GensPI/Vidu-S3-A800.md. Not a shipped file.
+
+=== environment, WITHOUT the cudnn runtime preload ===
+python 3.12.16
+torch 2.14.0+cu132
+cudnn_version_int 92400
+cuda 13.2
+triton 3.8.0
+vllm 0.35.0
+vllm_omni 0.1.dev1+g6d88ba7ee
+nvidia-cudnn-cu13 9.24.0.43
+gpu NVIDIA A800 80GB PCIe capability 8.0 sms 108 total_gib 79.25
+dist-info: /work/venv/lib/python3.12/site-packages/nvidia_cudnn_cu13-9.24.0.43.dist-info
+
+=== environment, WITH the preload the server actually ran under ===
+LD_PRELOAD=/work/venv/omni-cudnn-runtime/nvidia/cudnn/lib/libcudnn.so.9
+cudnn_version_int 92501
+ctypes cudnnGetVersion on loaded libcudnn.so.9 -> 92501
+ldd libtorch_cuda.so -> /work/venv/omni-cudnn-runtime/nvidia/cudnn/lib/libcudnn.so.9
+dist-info: /work/venv/omni-cudnn-runtime/nvidia_cudnn_cu13-9.25.1.1.dist-info
+repo pin at ab20005 requirements/cudnn-runtime.txt: nvidia-cudnn-cu13==9.25.1.1
+
+=== driver / gpu / ffprobe ===
+580.196.07, NVIDIA A800 80GB PCIe, 81920 MiB   (x8 cards)
+ffprobe version 4.4.2-0ubuntu0.22.04.1
+
+=== revisions recorded in the logs ===
+int8_sm80_clean.log:8     vllm_omni_commit=6d88ba7eefda34c0251d502d97677e2159eaa0e1
+int8_sm80_contended.log:8 vllm_omni_commit=6d88ba7eefda34c0251d502d97677e2159eaa0e1
+int8_sm80_prod.log:8      vllm_omni_commit=81a90978274310440f0f84f0c23127c73a1b3ea2
+run_all_gpu4.log:814      restored eda1423
+run_all_gpu4.log:874      checked out 937701818
+run_all_gpu4.log:959      restored 81a909782
+run_arms_gpu4.log:798     patch reverted          (no checkout in this window)
+run_final.log:924         patch reverted          (no checkout for sm80-tile)
+run_final.log:1037        restored 9697ddd0b      (AFTER no-stream-mp4 finished)
+run_final.log:1064        checked out 937701818
+run_final.log:1149        restored 9697ddd0b      (AFTER pre-int8-kernels finished)
+
+`restored <sha>` is bench_v2.sh:214 `git checkout -q FETCH_HEAD` executed AFTER a
+code-A/B arm, so it names the restore target, NOT the revision the arm ran at.
+bench_v2.sh touches git only inside `if [ -n "$CODE_AB" ]` (lines 97-113) and in
+the post-arm restore (lines 201-214); `sm80_tile_patch` applies/reverts a patch
+and never checks out. bench.sh -- used by the two EARLIER windows -- is identical
+in this respect: 9 git lines, same CODE_AB gating (94-110), same post-arm restore
+(198-211), `restored` at line 211. run_final.sh, run_arms.sh, run_all.sh and every
+run_int8* script contain zero git lines of their own.
+Window bounds, all non-overlapping: run_all completed 04:01:56 UTC, run_arms
+completed 04:21:01, run_final ran 04:24:49 -> 04:44:42. So each window ran at the
+revision the previous one left behind:
+
+  run_all   -> ends restored 81a909782 (line 959, just before completion)
+  run_arms  -> entered at 81a9097. avatar-graph is its 4th arm (line 614), ahead
+               of its only checkout-affecting arm sm80-tile (line 685, patch only),
+               so avatar-graph ran at 81a9097.
+  run_final -> entered at 81a9097, no git op until the code-A/B block at line 811
+
+Per-arm revision for run_final.log (the window the recipe table comes from):
+  base (opening leg), no-cond-cache, no-resident, refiner-graph, no-stream-mp4
+      = 81a90978274310440f0f84f0c23127c73a1b3ea2  (no-stream-mp4 + in-place sed)
+  sm80-tile            = 81a9097 + sm80-int8-tile.patch
+  pre-int8-kernels     = 937701818 (bench_v2.sh:50 requests `d1386b2338^`)
+  base (closing leg)   = 9697ddd0becf76133f51977f70068af5df3ef25b
+  avatar-graph         = NOT in run_final; from run_arms_gpu4.log at 81a9097
+
+The server-log banner `0.1.dev1+g6d88ba7ee` in all eight retained logs is the
+setuptools_scm string baked in when the editable install ran (at 6d88ba7). It does
+not track the runtime tree, so it is NOT evidence of the arms' revision.
+
+9697ddd0b = 9697ddd0becf76133f51977f70068af5df3ef25b  2026-12-18 12:07:29 +0800  [Model] Add Taomate-R1 realtime serving (#11840)
+eda1423   = eda1423645e2385b6f1a8620bd3a2723727ac614  2026-12-18 11:56:47 +0800  [Hardware][Ascend] Batch MiniCPM-o 4.5 Flow Encoder tails...
+6d88ba7 IS ancestor of 9697ddd0b; 9697ddd0b IS ancestor of ab20005.
+d1386b2338 / 937701818 are outside the local shallow clone; 937701818 is quoted
+from the log line, not resolved locally, and 937701818 == d1386b2338^ is NOT
+independently confirmed here.
+
+Vidu-S3 scope ONLY (vllm_omni/diffusion/models/vidu_s3/,
+vllm_omni/deploy/vidu_s3_mini_realtime.yaml, tests/diffusion/models/vidu_s3/):
+diff is EMPTY for every pair among 6d88ba7, 81a9097, 9697ddd0b, ab20005.
+  kernels/gemm.py          blob b5357ce at all four
+  pipeline_vidu_s3.py      blob eea36b6 at all four
+
+The earlier claim that the in-scope diff is empty for every pair ALSO over
+vllm_omni/experimental/ar_diffusion/, vllm_omni/diffusion/attention/ and
+examples/online_serving/streaming_video_generation/ is FALSE.
+`git diff --stat 81a9097..9697ddd0b` over those paths:
+  examples/online_serving/streaming_video_generation/streaming_video_client.py | 11 ++++--
+  vllm_omni/experimental/ar_diffusion/kv_cache/manager.py                      | 12 ++++---
+  vllm_omni/experimental/ar_diffusion/kv_cache/segmented.py                    | 42 +++++++++++++-----
+  3 files changed, 50 insertions(+), 15 deletions(-)
+Consequence: the opening and closing `base` legs are NOT a same-revision repeat.
+Mitigation: both legs' renders are byte-identical (group 8435be35), and the arms
+compared against sm80-tile are all at 81a9097.
+
+=== ready after, per harness log ===
+run_arms_gpu4.log: 45s x3, 48s x2, 49s x3            (8 starts)
+run_all_gpu4.log:  46s x1, 47s x1, 48s x1, 49s x2    (5 starts)
+run_final.log:     45s x3, 46s x1, 47s x2, 48s x6    (12 starts)
+total 25 starts, range 45-49s, median 48s. The 12-start run_final window is 45-48s.
+Variant split is NOT supported: run_final avatar legs include 47s (refiner-graph,
+no-stream-mp4) and editing legs include 46s.
+
+=== verbatim server-log lines (base-server.log) ===
+[runner.py:383] AR-Diffusion KV cache: blocks=209 layers=24 local_kv_heads=32 head_size=128 tokens/frame=1152 frames/block=3 scratch-frames/branch=3 window=15 sink=4 kv_branches=[('vidu', 0)] cross={} resident_capacity=1 requested_capacity=1
+[selector.py:84] Resolved diffusion attention backend 'SDPA' for role='vidu_s3.backbone' (role_category='self') via model default
+[selector.py:84] Resolved diffusion attention backend 'SDPA' for role='vidu_s3.refiner' (role_category='self') via model default
+
+=== avatar-graph startup failure (avatar-graph-server.log) ===
+File ".../vllm_omni/experimental/ar_diffusion/kv_cache/manager.py", line 495, in __init__
+ValueError: AR-Diffusion available device memory cannot fit one session: available=38218825728 bytes, required=50816901120 bytes (managed self-attention + cross-attention + scratch + model-owned state + K/V staging).
+
+=== ffprobe -count_frames, base arms ===
+/work/out/base-avatar-mini/run1.mp4
+  index=0 codec_name=h264 codec_type=video width=768 height=1376 r_frame_rate=24/1 nb_read_frames=37
+  index=1 codec_name=aac  codec_type=audio sample_rate=48000 nb_read_frames=74
+/work/out/base-editing-mini/run1.mp4
+  index=0 codec_name=h264 codec_type=video width=832 height=1248 r_frame_rate=24/1 nb_read_frames=37
+
+=== sha256 of all 54 rendered MP4s under /work/out ===
+digest groups: 27 x 8435be35..., 21 x a44ff52e..., 6 x 20b3f446...
+8435be35183e93d2311c20b44a99960d6ebc3c9fde0649670b71c8905a79cefb  3607251 B  avatar-mini: base, no-cond-cache, no-resident, no-stream-mp4, refiner-graph, sm80-tile
+a44ff52eeaee46ee7a8f16d3b77545cd2fa41dd194fca274b0e34c917a931271   463787 B  editing-mini: base, no-cond-cache, no-resident, refiner-graph
+20b3f44618c6700fe0ab79a61d2a0992853209f6681f3da99d32cea425b188eb  3593892 B  avatar-mini: pre-int8-kernels
+each arm directory holds run1.mp4 run2.mp4 run3.mp4, all three identical.
+
+=== attention backend default is capability-agnostic (ab20005) ===
+vllm_omni/diffusion/model_metadata.py:86-88
+    "ViduS3Pipeline": DiffusionModelMetadata(
+        final_output_type="video",
+        default_attention_backends=((None, "TORCH_SDPA"),),
+    ),
+vllm_omni/diffusion/model_metadata.py:58-63
+    def default_attention_backend(self, capability_major: int | None) -> str | None:
+        mapping = dict(self.default_attention_backends)
+        if capability_major is not None and capability_major in mapping:
+            return mapping[capability_major]
+        return mapping.get(None)
+vllm_omni/diffusion/attention/selector.py:132-133
+    capability = current_omni_platform.get_device_capability()
+    return metadata.default_attention_backend(capability.major if capability is not None else None)
+=> only key is None, so every capability major resolves to TORCH_SDPA.

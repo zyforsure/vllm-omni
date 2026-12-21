@@ -1,0 +1,87 @@
+diff --git a/tests/diffusion/models/vidu_s3/test_kernels.py b/tests/diffusion/models/vidu_s3/test_kernels.py
+index e457611..859e4e3 100644
+--- a/tests/diffusion/models/vidu_s3/test_kernels.py
++++ b/tests/diffusion/models/vidu_s3/test_kernels.py
+@@ -727,6 +727,65 @@ def test_int8_linear_dynamic_m_odd_groups_and_swizzle_bit_exact(device: torch.de
+     assert after == before
+ 
+ 
++@pytest.mark.parametrize("device", [_NVIDIA_CUDA], indirect=True)
++def test_int8_linear_sm80_tile_selection_and_bit_exactness(device: torch.device, monkeypatch) -> None:
++    from vllm_omni.diffusion.models.vidu_s3.kernels import gemm
++    from vllm_omni.platforms import current_omni_platform
++
++    if not current_omni_platform.is_cuda():
++        pytest.skip("Requires NVIDIA CUDA GPU")
++
++    # Vidu S3 Mini avatar/editing backbone, one AR block: three latent frames at
++    # tokens/frame=1152.
++    m = 3456
++    selection = [
++        (m, 12288, 64, (64, 128, 64, 4, 3)),
++        (m, 4096, 64, (64, 128, 64, 4, 3)),
++        (m, 21760, 128, (128, 64, 128, 4, 3)),
++        (4096, 4096, 64, (128, 64, 64, 4, 3)),
++        (64, 4096, 64, (16, 64, 64, 4, 3)),
++    ]
++    with monkeypatch.context() as mp:
++        mp.setattr(gemm, "cuda_capability", lambda dev: (8, 0))
++        for rows, n, group_size, expected in selection:
++            assert gemm._int8_tile(rows, n, group_size, device) == expected
++        for rows, n, group_size, expected in selection:
++            assert gemm._int8_tile(rows, n, group_size, device)[4] == 3
++
++    generator = torch.Generator().manual_seed(23)
++    for n, k, group_size in [(12288, 4096, 64), (4096, 4096, 64), (21760, 4096, 128), (4096, 10880, 64)]:
++        groups = k // group_size
++        x = torch.randn((m, k), generator=generator).to(device, torch.bfloat16)
++        w = torch.randint(-127, 128, (n, k), generator=generator, dtype=torch.int8).to(device)
++        ws = (torch.rand((n, groups), generator=generator) * 0.02 + 1e-4).to(device, torch.float32)
++
++        # (8, 6) has no branch of its own, so it reproduces the generic two-stage
++        # tail that SM80 fell through to before it got one.
++        with monkeypatch.context() as mp:
++            mp.setattr(gemm, "cuda_capability", lambda dev: (8, 6))
++            baseline = gemm.int8_linear(x, w, ws)
++
++        with monkeypatch.context() as mp:
++            mp.setattr(gemm, "cuda_capability", lambda dev: (8, 0))
++            candidate = gemm.int8_linear(x, w, ws)
++
++        assert torch.equal(candidate.contiguous().view(torch.uint8), baseline.contiguous().view(torch.uint8))
++
++        gate_up = torch.randn((m, 2 * k), generator=generator).to(device, torch.bfloat16)
++        with monkeypatch.context() as mp:
++            mp.setattr(gemm, "cuda_capability", lambda dev: (8, 6))
++            sw_baseline = gemm.swiglu_int8_linear(gate_up, w, ws)
++
++        with monkeypatch.context() as mp:
++            mp.setattr(gemm, "cuda_capability", lambda dev: (8, 0))
++            sw_candidate = gemm.swiglu_int8_linear(gate_up, w, ws)
++
++        assert torch.equal(
++            sw_candidate.contiguous().view(torch.uint8),
++            sw_baseline.contiguous().view(torch.uint8),
++        )
++
++
+ @pytest.mark.parametrize("device", [_NVIDIA_CUDA], indirect=True)
+ def test_int8_linear_cuda_graph_capture_and_replay_bit_exact(device: torch.device) -> None:
+     from vllm_omni.diffusion.models.vidu_s3.layers import Int8Linear
+diff --git a/vllm_omni/diffusion/models/vidu_s3/kernels/gemm.py b/vllm_omni/diffusion/models/vidu_s3/kernels/gemm.py
+index b5357ce..ec926e3 100644
+--- a/vllm_omni/diffusion/models/vidu_s3/kernels/gemm.py
++++ b/vllm_omni/diffusion/models/vidu_s3/kernels/gemm.py
+@@ -352,6 +352,12 @@ def _int8_tile(
+         if group_size == 128 or m >= n:
+             return 128, 64, block_k, 4, 3
+         return 64, 128, block_k, 4, 3
++    if capability == (8, 0) and group_size in (64, 128):
++        if min(m, n) < 128:
++            return 16, 64, block_k, 4, 3
++        if group_size == 128 or m >= n:
++            return 128, 64, block_k, 4, 3
++        return 64, 128, block_k, 4, 3
+     hopper = capability == (9, 0)
+     stages = 3 if hopper else 2
+     if min(m, n) < 128 or block_k > 128:

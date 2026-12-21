@@ -1,0 +1,353 @@
+{
+ "base/avatar-mini": {
+  "arm": "base",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 68938,
+  "psnr": null,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   14.29,
+   13.18,
+   13.23
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "base/editing-mini": {
+  "arm": "base",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1248"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37"
+  ],
+  "peak_mib": 47344,
+  "psnr": null,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [],
+  "variant": "editing-mini",
+  "walls": [
+   21.35,
+   17.05,
+   17.06
+  ],
+  "width": [
+   "832"
+  ]
+ },
+ "no-cond-cache/avatar-mini": {
+  "arm": "no-cond-cache",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 68938,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   14.57,
+   13.2,
+   13.3
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "no-cond-cache/editing-mini": {
+  "arm": "no-cond-cache",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1248"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37"
+  ],
+  "peak_mib": 47344,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [],
+  "variant": "editing-mini",
+  "walls": [
+   17.88,
+   16.81,
+   16.96
+  ],
+  "width": [
+   "832"
+  ]
+ },
+ "no-resident/avatar-mini": {
+  "arm": "no-resident",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 68938,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   14.44,
+   13.23,
+   13.21
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "no-resident/editing-mini": {
+  "arm": "no-resident",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1248"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37"
+  ],
+  "peak_mib": 47344,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [],
+  "variant": "editing-mini",
+  "walls": [
+   17.83,
+   16.81,
+   16.77
+  ],
+  "width": [
+   "832"
+  ]
+ },
+ "no-stream-mp4/avatar-mini": {
+  "arm": "no-stream-mp4",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 68938,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   14.53,
+   13.27,
+   13.19
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "pre-int8-kernels/avatar-mini": {
+  "arm": "pre-int8-kernels",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 70590,
+  "psnr": 40.457425,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   16.95,
+   15.71,
+   15.89
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "refiner-graph/avatar-mini": {
+  "arm": "refiner-graph",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 74116,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   23.67,
+   13.22,
+   13.31
+  ],
+  "width": [
+   "768"
+  ]
+ },
+ "refiner-graph/editing-mini": {
+  "arm": "refiner-graph",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1248"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37"
+  ],
+  "peak_mib": 50776,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [],
+  "variant": "editing-mini",
+  "walls": [
+   19.99,
+   16.69,
+   16.71
+  ],
+  "width": [
+   "832"
+  ]
+ },
+ "sm80-tile/avatar-mini": {
+  "arm": "sm80-tile",
+  "frames": 37,
+  "gpu": 4,
+  "height": [
+   "1376"
+  ],
+  "idle_mib": 30,
+  "nb_frames": [
+   "37",
+   "74"
+  ],
+  "peak_mib": 68938,
+  "psnr": Infinity,
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "repeats": 3,
+  "sample_rate": [
+   "48000"
+  ],
+  "variant": "avatar-mini",
+  "walls": [
+   12.48,
+   11.2,
+   11.24
+  ],
+  "width": [
+   "768"
+  ]
+ }
+}

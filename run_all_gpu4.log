@@ -1,0 +1,976 @@
+GPU 4 free MiB: 81890 (used 30 MiB)
+=== smoke: base 37 frames, 1 repeat
+wrote /work/cfg/base-avatar-mini.yaml
+=== arm=base variant=avatar-mini gpu=4 frames=37 repeats=1
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 23961)...
+ready after 48s
+run 1 rc=0 wall=14.18s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "base", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== SM80 INT8 tile microbench
+gpu=NVIDIA A800 80GB PCIe capability=8.0 sm_count=108
+contention_at_start util=0% used=452MiB
+BB_QKV         M=  128 static=64x128w4s2 best=[128, 64, 4, 3] 0.13107ms speedup=1.2657 bit_exact=True rel_l2=6.714e-05
+BB_QKV         M=  256 static=64x128w4s2 best=[64, 128, 4, 3] 0.25907ms speedup=1.166 bit_exact=True rel_l2=7.23e-05
+BB_QKV         M=  512 static=64x128w4s2 best=[64, 128, 4, 3] 0.48538ms speedup=1.1329 bit_exact=True rel_l2=7.056e-05
+BB_QKV         M=  768 static=64x128w4s2 best=[64, 128, 4, 3] 0.69018ms speedup=1.1765 bit_exact=True rel_l2=7.071e-05
+BB_QKV         M= 1024 static=64x128w4s2 best=[64, 128, 4, 3] 0.92058ms speedup=1.1535 bit_exact=True rel_l2=6.998e-05
+BB_QKV         M= 1152 static=64x128w4s2 best=[64, 128, 4, 3] 1.00045ms speedup=1.1505 bit_exact=True rel_l2=7.006e-05
+BB_QKV         M= 1536 static=128x128w8s2 best=[64, 128, 4, 3] 1.34861ms speedup=1.4533 bit_exact=True rel_l2=6.956e-05
+BB_QKV         M= 2048 static=128x128w8s2 best=[64, 128, 4, 3] 1.79098ms speedup=1.442 bit_exact=True rel_l2=6.936e-05
+BB_QKV         M= 4096 static=128x128w8s2 best=[128, 64, 4, 3] 3.53075ms speedup=1.4211 bit_exact=True rel_l2=6.908e-05
+BB_PROJ        M=  128 static=64x128w4s2 best=[64, 64, 4, 4] 0.08806ms speedup=1.6396 bit_exact=True rel_l2=3.018e-05
+BB_PROJ        M=  256 static=64x128w4s2 best=[64, 64, 4, 4] 0.11469ms speedup=1.3571 bit_exact=True rel_l2=4.355e-05
+BB_PROJ        M=  512 static=64x128w4s2 best=[64, 64, 4, 4] 0.18739ms speedup=1.4645 bit_exact=True rel_l2=6.961e-05
+BB_PROJ        M=  768 static=64x128w4s2 best=[64, 128, 4, 3] 0.26522ms speedup=1.1004 bit_exact=True rel_l2=7.064e-05
+BB_PROJ        M= 1024 static=64x128w4s2 best=[64, 128, 4, 3] 0.33792ms speedup=1.2273 bit_exact=True rel_l2=7.064e-05
+BB_PROJ        M= 1152 static=64x128w4s2 best=[64, 128, 4, 3] 0.38605ms speedup=1.1273 bit_exact=True rel_l2=7.03e-05
+BB_PROJ        M= 1536 static=64x128w4s2 best=[128, 64, 4, 3] 0.50893ms speedup=1.1046 bit_exact=True rel_l2=7.05e-05
+BB_PROJ        M= 2048 static=64x128w4s2 best=[128, 64, 4, 4] 0.64307ms speedup=1.1067 bit_exact=True rel_l2=6.965e-05
+BB_PROJ        M= 4096 static=128x128w8s2 best=[64, 128, 4, 3] 1.21958ms speedup=1.471 bit_exact=True rel_l2=6.922e-05
+BB_FC1         M=  128 static=64x128w4s2 best=[128, 64, 4, 3] 0.16179ms speedup=1.1899 bit_exact=True rel_l2=7.457e-05
+BB_FC1         M=  256 static=64x128w4s2 best=[128, 64, 4, 3] 0.28365ms speedup=1.2202 bit_exact=True rel_l2=6.95e-05
+BB_FC1         M=  512 static=64x128w4s2 best=[128, 64, 4, 3] 0.512ms speedup=1.162 bit_exact=True rel_l2=6.754e-05
+BB_FC1         M=  768 static=64x128w4s2 best=[128, 64, 4, 3] 0.74035ms speedup=1.177 bit_exact=True rel_l2=6.857e-05
+BB_FC1         M= 1024 static=128x128w8s2 best=[128, 64, 4, 3] 0.99226ms speedup=1.3215 bit_exact=True rel_l2=6.904e-05
+BB_FC1         M= 1152 static=128x128w8s2 best=[128, 64, 4, 3] 1.1264ms speedup=1.3391 bit_exact=True rel_l2=6.866e-05
+BB_FC1         M= 1536 static=128x128w8s2 best=[128, 64, 4, 3] 1.46688ms speedup=1.3208 bit_exact=True rel_l2=6.842e-05
+BB_FC1         M= 2048 static=128x128w8s2 best=[128, 64, 4, 3] 1.95379ms speedup=1.3134 bit_exact=True rel_l2=6.842e-05
+BB_FC1         M= 4096 static=128x128w8s2 best=[128, 64, 4, 4] 3.87942ms speedup=1.2981 bit_exact=True rel_l2=6.895e-05
+BB_FC2_SWIGLU  M=  128 static=64x128w4s2 best=[64, 64, 4, 4] 0.22016ms speedup=1.7628 bit_exact=True rel_l2=6.294e-05
+BB_FC2_SWIGLU  M=  256 static=64x128w4s2 best=[64, 64, 4, 4] 0.29389ms speedup=1.3728 bit_exact=True rel_l2=5.388e-05
+BB_FC2_SWIGLU  M=  512 static=64x128w4s2 best=[64, 64, 4, 4] 0.49357ms speedup=1.5311 bit_exact=True rel_l2=7.992e-05
+BB_FC2_SWIGLU  M=  768 static=64x128w4s2 best=[128, 64, 4, 4] 0.69632ms speedup=1.1618 bit_exact=True rel_l2=8.122e-05
+BB_FC2_SWIGLU  M= 1024 static=64x128w4s2 best=[64, 128, 4, 3] 0.91955ms speedup=1.2528 bit_exact=True rel_l2=8.372e-05
+BB_FC2_SWIGLU  M= 1152 static=64x128w4s2 best=[128, 64, 4, 4] 1.04653ms speedup=1.1556 bit_exact=True rel_l2=8.5e-05
+BB_FC2_SWIGLU  M= 1536 static=64x128w4s2 best=[128, 64, 4, 3] 1.37421ms speedup=1.1386 bit_exact=True rel_l2=8.712e-05
+BB_FC2_SWIGLU  M= 2048 static=64x128w4s2 best=[128, 64, 4, 4] 1.73056ms speedup=1.1467 bit_exact=True rel_l2=8.728e-05
+BB_FC2_SWIGLU  M= 4096 static=128x128w8s2 best=[128, 64, 4, 4] 3.35002ms speedup=1.4116 bit_exact=True rel_l2=8.751e-05
+contention_at_end util=71% used=2718MiB
+=== arm=base variant=avatar-mini
+wrote /work/cfg/base-avatar-mini.yaml
+=== arm=base variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 25519)...
+ready after 49s
+run 1 rc=0 wall=15.11s
+run 2 rc=0 wall=13.98s
+run 3 rc=0 wall=13.65s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "base", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== arm=base variant=editing-mini
+wrote /work/cfg/base-editing-mini.yaml
+=== arm=base variant=editing-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: editing-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 26907)...
+ready after 46s
+run 1 rc=0 wall=17.68s
+run 2 rc=0 wall=16.68s
+run 3 rc=0 wall=16.60s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+{"arm": "base", "variant": "editing-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 47344, "peak_over_idle_gib": 46.21}
+=== arm=no-cond-cache variant=avatar-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/no-cond-cache-avatar-mini.yaml'
+=== arm=no-cond-cache variant=avatar-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/no-cond-cache-avatar-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 29157)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/no-cond-cache-avatar-mini.yaml
+!!! arm=no-cond-cache variant=avatar-mini FAILED (continuing)
+=== arm=no-cond-cache variant=editing-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/no-cond-cache-editing-mini.yaml'
+=== arm=no-cond-cache variant=editing-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/no-cond-cache-editing-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 29470)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/no-cond-cache-editing-mini.yaml
+!!! arm=no-cond-cache variant=editing-mini FAILED (continuing)
+=== arm=no-resident variant=avatar-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/no-resident-avatar-mini.yaml'
+=== arm=no-resident variant=avatar-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/no-resident-avatar-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 29783)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/no-resident-avatar-mini.yaml
+!!! arm=no-resident variant=avatar-mini FAILED (continuing)
+=== arm=no-resident variant=editing-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/no-resident-editing-mini.yaml'
+=== arm=no-resident variant=editing-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/no-resident-editing-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 30095)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/no-resident-editing-mini.yaml
+!!! arm=no-resident variant=editing-mini FAILED (continuing)
+=== arm=refiner-graph variant=avatar-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/refiner-graph-avatar-mini.yaml'
+=== arm=refiner-graph variant=avatar-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/refiner-graph-avatar-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 30407)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/refiner-graph-avatar-mini.yaml
+!!! arm=refiner-graph variant=avatar-mini FAILED (continuing)
+=== arm=refiner-graph variant=editing-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/refiner-graph-editing-mini.yaml'
+=== arm=refiner-graph variant=editing-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/refiner-graph-editing-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 30719)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/refiner-graph-editing-mini.yaml
+!!! arm=refiner-graph variant=editing-mini FAILED (continuing)
+=== arm=avatar-graph variant=avatar-mini
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cfg/avatar-graph-avatar-mini.yaml'
+=== arm=avatar-graph variant=avatar-mini gpu=4 frames=37 repeats=3
+cat: /work/cfg/avatar-graph-avatar-mini.yaml: No such file or directory
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 31043)...
+server died; tail:
+    return await main
+           ^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 305, in omni_run_server
+    await omni_run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 437, in omni_run_server_worker
+    build_async_omni(
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 724, in build_async_omni
+    async_omni = await stack.enter_async_context(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 836, in build_async_omni_from_stage_config
+    if _should_serve_duplex(model, kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/entrypoints/openai/api_server.py", line 739, in _should_serve_duplex
+    pipeline_config = StageConfigFactory.get_pipeline_config(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 385, in get_pipeline_config
+    user_deploy_config = cls._load_user_deploy_config(deploy_config_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/repo/vllm-omni/vllm_omni/config/config_factory.py", line 476, in _load_user_deploy_config
+    raise FileNotFoundError(f"Deploy config not found: {deploy_path}")
+FileNotFoundError: Deploy config not found: /work/cfg/avatar-graph-avatar-mini.yaml
+!!! arm=avatar-graph variant=avatar-mini FAILED (continuing)
+=== arm=no-stream-mp4 (code A/B)
+wrote /work/cfg/no-stream-mp4-avatar-mini.yaml
+=== arm=no-stream-mp4 variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+1015:                    encoder = BufferedMP4Encoder(width=width, height=height, **settings)
+1017:                    encoder = BufferedMP4Encoder(**settings)
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 31358)...
+ready after 47s
+run 1 rc=0 wall=14.30s
+run 2 rc=0 wall=13.01s
+run 3 rc=0 wall=13.15s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+[Parsed_psnr_0 @ 0x559000512d40] Width and height of input videos must be same.
+[Parsed_psnr_0 @ 0x559000512d40] Failed to configure input pad on Parsed_psnr_0
+=== SUMMARY arm=no-stream-mp4 variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "no-stream-mp4", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+restored eda1423
+=== arm=pre-int8-kernels (code A/B)
+wrote /work/cfg/pre-int8-kernels-avatar-mini.yaml
+=== arm=pre-int8-kernels variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+From https://ghproxy.io/github.com/vllm-project/vllm-omni
+ * [new tag]             v0.11.0rc1 -> v0.11.0rc1
+ * [new tag]             v0.12.0rc1 -> v0.12.0rc1
+ * [new tag]             v0.14.0    -> v0.14.0
+ * [new tag]             v0.15.0rc1 -> v0.15.0rc1
+ * [new tag]             v0.16.0    -> v0.16.0
+ * [new tag]             v0.16.0rc1 -> v0.16.0rc1
+ * [new tag]             v0.17.0rc1 -> v0.17.0rc1
+ * [new tag]             v0.18.0    -> v0.18.0
+ * [new tag]             v0.18.0rc1 -> v0.18.0rc1
+ * [new tag]             v0.19.0rc1 -> v0.19.0rc1
+ * [new tag]             v0.20.0    -> v0.20.0
+ * [new tag]             v0.20.0rc1 -> v0.20.0rc1
+ * [new tag]             v0.21.0rc2 -> v0.21.0rc2
+ * [new tag]             v0.22.0    -> v0.22.0
+ * [new tag]             v0.22.0rc1 -> v0.22.0rc1
+ * [new tag]             v0.23.0rc1 -> v0.23.0rc1
+ * [new tag]             v0.24.0    -> v0.24.0
+ * [new tag]             v0.24.0rc1 -> v0.24.0rc1
+ * [new tag]             v0.25.0rc1 -> v0.25.0rc1
+ * [new tag]             v0.26.0    -> v0.26.0
+ * [new tag]             v0.26.0rc1 -> v0.26.0rc1
+ * [new tag]             v0.27.0rc1 -> v0.27.0rc1
+ * [new tag]             v0.28.0    -> v0.28.0
+ * [new tag]             v0.28.0rc1 -> v0.28.0rc1
+ * [new tag]             v0.29.0rc1 -> v0.29.0rc1
+ * [new tag]             v0.30.0    -> v0.30.0
+ * [new tag]             v0.30.0rc1 -> v0.30.0rc1
+ * [new tag]             v0.31.0rc1 -> v0.31.0rc1
+ * [new tag]             v0.32.0rc1 -> v0.32.0rc1
+ * [new tag]             v0.33.0rc1 -> v0.33.0rc1
+ * [new tag]             v0.34.0rc1 -> v0.34.0rc1
+ * [new tag]             v0.35.0rc1 -> v0.35.0rc1
+checked out 937701818
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 33191)...
+ready after 49s
+run 1 rc=0 wall=28.48s
+run 2 rc=0 wall=15.74s
+run 3 rc=0 wall=15.94s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+[Parsed_psnr_0 @ 0x5626a4be8d80] Width and height of input videos must be same.
+[Parsed_psnr_0 @ 0x5626a4be8d80] Failed to configure input pad on Parsed_psnr_0
+=== SUMMARY arm=pre-int8-kernels variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=70590
+{"arm": "pre-int8-kernels", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 70590, "peak_over_idle_gib": 68.91}
+restored 81a909782
+=== matrix complete 2026-12-18T04:01:56+00:00
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=base variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+=== SUMMARY arm=base variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+=== SUMMARY arm=no-stream-mp4 variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+=== SUMMARY arm=pre-int8-kernels variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=70590
+4.0K	/work/out/avatar-graph
+1.4M	/work/out/base
+4.0K	/work/out/no-cond-cache
+4.0K	/work/out/no-resident
+11M	/work/out/no-stream-mp4
+11M	/work/out/pre-int8-kernels
+4.0K	/work/out/refiner-graph

@@ -1,0 +1,1279 @@
+waiting for the in-flight arms run and the INT8 sweep to release the card
+GPU 4 free MiB: 81890 (used 30 MiB) at 2026-12-18T04:24:49+00:00
+=== arm=base variant=avatar-mini
+wrote /work/cfg/base-avatar-mini.yaml
+=== arm=base variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 52149)...
+ready after 48s
+run 1 rc=0 wall=18.95s
+run 2 rc=0 wall=16.56s
+run 3 rc=0 wall=16.52s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "base", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== arm=base variant=editing-mini
+wrote /work/cfg/base-editing-mini.yaml
+=== arm=base variant=editing-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: editing-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 53535)...
+ready after 46s
+run 1 rc=0 wall=21.35s
+run 2 rc=0 wall=17.05s
+run 3 rc=0 wall=17.06s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+{"arm": "base", "variant": "editing-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 47344, "peak_over_idle_gib": 46.21}
+=== arm=no-cond-cache variant=avatar-mini
+wrote /work/cfg/no-cond-cache-avatar-mini.yaml
+=== arm=no-cond-cache variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    conditioning_cache_size: 0
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 55764)...
+ready after 48s
+run 1 rc=0 wall=14.57s
+run 2 rc=0 wall=13.20s
+run 3 rc=0 wall=13.30s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x557d2e316400] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=no-cond-cache variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "no-cond-cache", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== arm=no-cond-cache variant=editing-mini
+wrote /work/cfg/no-cond-cache-editing-mini.yaml
+=== arm=no-cond-cache variant=editing-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: editing-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    conditioning_cache_size: 0
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 57445)...
+ready after 45s
+run 1 rc=0 wall=17.88s
+run 2 rc=0 wall=16.81s
+run 3 rc=0 wall=16.96s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x55acee7853c0] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=no-cond-cache variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+{"arm": "no-cond-cache", "variant": "editing-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 47344, "peak_over_idle_gib": 46.21}
+=== arm=no-resident variant=avatar-mini
+wrote /work/cfg/no-resident-avatar-mini.yaml
+=== arm=no-resident variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    keep_models_resident: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 59840)...
+ready after 48s
+run 1 rc=0 wall=14.44s
+run 2 rc=0 wall=13.23s
+run 3 rc=0 wall=13.21s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x55b0cbe1d400] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=no-resident variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "no-resident", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== arm=no-resident variant=editing-mini
+wrote /work/cfg/no-resident-editing-mini.yaml
+=== arm=no-resident variant=editing-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: editing-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    keep_models_resident: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 61521)...
+ready after 45s
+run 1 rc=0 wall=17.83s
+run 2 rc=0 wall=16.81s
+run 3 rc=0 wall=16.77s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x56473613d640] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=no-resident variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=47344
+{"arm": "no-resident", "variant": "editing-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 47344, "peak_over_idle_gib": 46.21}
+=== arm=refiner-graph variant=avatar-mini
+wrote /work/cfg/refiner-graph-avatar-mini.yaml
+=== arm=refiner-graph variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    refiner_cuda_graph: true
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 63914)...
+ready after 47s
+run 1 rc=0 wall=23.67s
+run 2 rc=0 wall=13.22s
+run 3 rc=0 wall=13.31s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x56380e67f400] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=refiner-graph variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=74116
+{"arm": "refiner-graph", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 74116, "peak_over_idle_gib": 72.35}
+=== arm=refiner-graph variant=editing-mini
+wrote /work/cfg/refiner-graph-editing-mini.yaml
+=== arm=refiner-graph variant=editing-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: editing-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+    refiner_cuda_graph: true
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 65593)...
+ready after 45s
+run 1 rc=0 wall=19.99s
+run 2 rc=0 wall=16.69s
+run 3 rc=0 wall=16.71s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 832,
+            "height": 1248,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x561469ebb300] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=refiner-graph variant=editing-mini gpu=4 frames=37 idle_mib=30 peak_mib=50776
+{"arm": "refiner-graph", "variant": "editing-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 50776, "peak_over_idle_gib": 49.56}
+=== arm=sm80-tile (code A/B)
+wrote /work/cfg/sm80-tile-avatar-mini.yaml
+=== arm=sm80-tile variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+355:    if capability == (8, 0) and group_size in (64, 128):
+771:    if capability == (8, 0):
+828:    if capability == (8, 0) and (rows, named_args.get("N"), padded_k) == (128, 4096, 1024):
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 67989)...
+ready after 48s
+run 1 rc=0 wall=12.48s
+run 2 rc=0 wall=11.20s
+run 3 rc=0 wall=11.24s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x5639f55fe480] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=sm80-tile variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "sm80-tile", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+patch reverted
+=== arm=no-stream-mp4 (code A/B)
+wrote /work/cfg/no-stream-mp4-avatar-mini.yaml
+=== arm=no-stream-mp4 variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+1015:                    encoder = BufferedMP4Encoder(width=width, height=height, **settings)
+1017:                    encoder = BufferedMP4Encoder(**settings)
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 69687)...
+ready after 47s
+run 1 rc=0 wall=14.53s
+run 2 rc=0 wall=13.27s
+run 3 rc=0 wall=13.19s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x56550a35c400] PSNR y:inf u:inf v:inf average:inf min:inf max:inf
+=== SUMMARY arm=no-stream-mp4 variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "no-stream-mp4", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+restored 9697ddd0b
+=== arm=pre-int8-kernels (code A/B)
+wrote /work/cfg/pre-int8-kernels-avatar-mini.yaml
+=== arm=pre-int8-kernels variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+checked out 937701818
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 71476)...
+ready after 48s
+run 1 rc=0 wall=16.95s
+run 2 rc=0 wall=15.71s
+run 3 rc=0 wall=15.89s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- PSNR vs base
+  psnr (graph 0) -> Stream #0:0 (wrapped_avframe)
+[Parsed_psnr_0 @ 0x55e6b18c0480] PSNR y:38.852912 u:50.625451 v:49.811949 average:40.457425 min:38.647835 max:inf
+=== SUMMARY arm=pre-int8-kernels variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=70590
+{"arm": "pre-int8-kernels", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 70590, "peak_over_idle_gib": 68.91}
+restored 9697ddd0b
+=== arm=base variant=avatar-mini (control repeat)
+wrote /work/cfg/base-avatar-mini.yaml
+=== arm=base variant=avatar-mini gpu=4 frames=37 repeats=3
+async_chunk: false
+distributed_executor_backend: mp
+dtype: bfloat16
+stages:
+- stage_id: 0
+  devices: '4'
+  max_num_seqs: 1
+  enforce_eager: true
+  model_class_name: ViduS3Pipeline
+  engine_backend: vllm_omni.experimental.ar_diffusion.engine.ARDiffusionEngine
+  step_execution: true
+  streaming_output: true
+  default_sampling_params:
+    num_inference_steps: 1
+    fps: 24
+    output_type: np
+    seed: 42
+  model_config:
+    model_variant: avatar-mini
+    stage_residency: auto
+    ar_diffusion_max_grid_tokens: 1152
+    ar_diffusion_kv_config:
+      warmup_cudagraph: false
+avatar_example_audio.wav
+avatar_example_image.png
+avatar_example_prompt.json
+discord-invite.png
+editing_example_background.png
+editing_example_prompt.txt
+editing_example_source.mp4
+editing_example_subject.webp
+reddit-community.png
+vidu-s3-backbone-refiner.png
+idle MiB on GPU 4: 30
+waiting for server (pid 73221)...
+ready after 48s
+run 1 rc=0 wall=14.29s
+run 2 rc=0 wall=13.18s
+run 3 rc=0 wall=13.23s
+--- run1.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run2.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+--- run3.mp4
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 768,
+            "height": 1376,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "37"
+        },
+        {
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "74"
+        }
+    ]
+}
+=== SUMMARY arm=base variant=avatar-mini gpu=4 frames=37 idle_mib=30 peak_mib=68938
+{"arm": "base", "variant": "avatar-mini", "gpu": 4, "frames": 37, "idle_mib": 30, "peak_mib": 68938, "peak_over_idle_gib": 67.29}
+=== final matrix complete 2026-12-18T04:44:42+00:00
+total 84
+drwxr-xr-x 21 root root 4096 Dec 18 04:41 .
+drwxrwxr-x 12 1000 1000 4096 Dec 18 03:56 ..
+drwxr-xr-x  2 root root 4096 Dec 18 03:43 avatar-graph
+drwxr-xr-x  2 root root 4096 Dec 18 04:20 base
+drwxr-xr-x  2 root root 4096 Dec 18 04:44 base-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:28 base-editing-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:10 no-cond-cache
+drwxr-xr-x  2 root root 4096 Dec 18 04:29 no-cond-cache-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:31 no-cond-cache-editing-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:13 no-resident
+drwxr-xr-x  2 root root 4096 Dec 18 04:33 no-resident-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:34 no-resident-editing-mini
+drwxr-xr-x  2 root root 4096 Dec 18 03:58 no-stream-mp4
+drwxr-xr-x  2 root root 4096 Dec 18 04:41 no-stream-mp4-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:01 pre-int8-kernels
+drwxr-xr-x  2 root root 4096 Dec 18 04:43 pre-int8-kernels-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:16 refiner-graph
+drwxr-xr-x  2 root root 4096 Dec 18 04:36 refiner-graph-avatar-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:38 refiner-graph-editing-mini
+drwxr-xr-x  2 root root 4096 Dec 18 04:19 sm80-tile
+drwxr-xr-x  2 root root 4096 Dec 18 04:39 sm80-tile-avatar-mini
