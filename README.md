@@ -16,9 +16,23 @@ than take the body's word for them.
 | `run_all_gpu4.log`, `run_arms_gpu4.log`, `run_final.log` | The three non-overlapping harness windows the body cites by line. |
 | `logs-server/env-and-digests.txt` | Environment capture, the cuDNN preload trap, the per-arm revision map, and SHA-256 of all 54 rendered MP4s. |
 
-## Not included
+## Rendered MP4s
 
-The rendered MP4s are deliberately absent. They are model output showing a
-human face, and they are not being published to a public repository without
-that being asked for explicitly. Their SHA-256 digests are in
-`logs-server/env-and-digests.txt`. Ask and they will be supplied.
+The playable rendered MP4s of the arms this PR compares are published here.
+They are AI-generated Vidu S3 renders (not recordings of a real person), 37
+frames, 24 fps. Digests match the recorded originals in
+`logs-server/env-and-digests.txt` byte for byte — nothing was re-encoded.
+
+| Path | Arm | SHA-256 |
+| --- | --- | --- |
+| `base-avatar-mini/run1.mp4` | avatar-mini base (768x1376, 1.58 s) | `8435be…79cefb` |
+| `sm80-tile-avatar-mini/run1.mp4` | avatar-mini sm80-tile (768x1376, 1.58 s) | `8435be…79cefb` |
+| `pre-int8-kernels-avatar-mini/run1.mp4` | avatar-mini pre-#11949 checkout (768x1376, 1.58 s) | `20b3f4…188eb` |
+| `no-stream-mp4-avatar-mini/run1.mp4` | avatar-mini no-stream leg | `8435be…79cefb` |
+| `refiner-graph-avatar-mini/run1.mp4` | avatar-mini refiner-graph leg | `8435be…79cefb` |
+| `base-editing-mini/run1.mp4` | editing-mini base (832x1248, 1.54 s) | `a44ff5…931271` |
+
+The two remaining arms in the digest list (`no-cond-cache`, `no-resident`) are
+configuration legs of the companion `[Hardware]` PR's ablation, not of this
+PR's tile comparison; their server logs are in `logs-server/` and their
+renders stay on the benchmark machine.
